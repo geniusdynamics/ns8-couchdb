@@ -95,3 +95,14 @@ runagent -m couchdb1
 1. Accessing CouchDB via Web UI (Fauxton)
 
 [Fauxton](https://couchdb.apache.org/#download)
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `couchdb_module_info`,
+`couchdb_module_configured`, `couchdb_containers_running` and
+`couchdb_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.
