@@ -18,8 +18,7 @@ reponame="couchdb"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 # renovate: datasource=docker packageName=docker.io/apache/couchdb
-couchdb_version=3.5.3
-
+couchdb_version=3.5.4
 # Create a new empty container image
 container=$(buildah from scratch)
 
